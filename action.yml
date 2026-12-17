@@ -1,0 +1,22 @@
+name: mdtest
+description: Test Markdown code blocks in Docker
+inputs:
+  path:
+    description: Markdown path
+    default: .
+  config:
+    description: Config file
+    required: false
+  args:
+    description: Additional mdtest options
+    required: false
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: pip install "${GITHUB_ACTION_PATH}[dev]"
+    - shell: bash
+      run: mdtest run "${{ inputs.path }}" ${{ inputs.args }} ${{ inputs.config && format('--config {0}', inputs.config) }}

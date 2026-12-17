@@ -1,0 +1,5 @@
+- id: mdtest
+  name: mdtest
+  entry: mdtest run
+  language: python
+  files: \.md$

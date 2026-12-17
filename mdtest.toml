@@ -1,0 +1,12 @@
+[run]
+timeout = 60
+memory = "512m"
+network = true
+fail_fast = false
+compare_stderr = false
+ignore_patterns = []
+
+[images]
+bash = "bash:5"
+python = "python:3.12-slim"
+node = "node:20-slim"
