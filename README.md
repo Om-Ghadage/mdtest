@@ -116,7 +116,6 @@ mdtest --version
 - `--format text|json|junit`: choose terminal, JSON, or JUnit XML output.
 - `--output FILE`: write the report to a file.
 - `--fail-fast`: stop after the first failed or errored block.
-- `--verbose`: enable verbose mode.
 - `--no-color`: disable terminal colors. Colors are also disabled when output is piped or `NO_COLOR` is set.
 
 Use `mdtest init` to create a commented configuration template. It refuses to overwrite an existing file unless `--force` is given.
@@ -150,7 +149,7 @@ Output comparison normalizes CRLF to LF, trims trailing whitespace on lines and 
 
 ## GitHub Actions
 
-After publishing this repository and pushing the `v1` tag, add a workflow to a consuming repository:
+After publishing this repository and pushing the `v1.1.0` tag, add a workflow to a consuming repository:
 
 ```yaml
 name: Documentation examples
@@ -160,7 +159,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Om-Ghadage/mdtest@v1
+      - uses: Om-Ghadage/mdtest@v1.1.0
         with:
           path: docs/
 ```
@@ -174,7 +173,7 @@ Add the hook to `.pre-commit-config.yaml`:
 ```yaml
 repos:
   - repo: https://github.com/Om-Ghadage/mdtest
-    rev: v1
+    rev: v1.1.0
     hooks:
       - id: mdtest
         args: [README.md]

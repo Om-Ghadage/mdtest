@@ -17,3 +17,7 @@ jobs:
       - run: mypy src
       - run: pytest --cov=mdtest --cov-fail-under=85
       - run: mdtest run README.md
+      - name: Verify composite action
+        uses: ./
+        with:
+          path: README.md
