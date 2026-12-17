@@ -33,7 +33,7 @@ Run `mdtest run README.md`. Run `mdtest list docs/` to inspect discovered blocks
 
 ## CI and hooks
 
-Use `uses: YOUR_GITHUB_OWNER/mdtest@v1` with `path: docs/` in GitHub Actions after publishing this repository and creating a version tag. For local development, install the pre-commit hook declared in `.pre-commit-hooks.yaml`.
+Use `uses:Om-Ghadage/mdtest@v1` with `path: docs/` in GitHub Actions after publishing this repository and creating a version tag. For local development, install the pre-commit hook declared in `.pre-commit-hooks.yaml`.
 
 ## Exit codes
 
