@@ -2,6 +2,12 @@
 
 `mdtest` checks fenced code examples in Markdown by running tagged examples in Docker. It helps catch stale README, tutorial, and documentation commands in local development and CI.
 
+## The problem mdtest solves
+
+Documentation examples often stop working after an API, command-line option, dependency, or setup step changes. Because examples usually sit outside the project's automated tests, these breaks can go unnoticed until a reader tries them. That erodes trust in the documentation and makes onboarding harder.
+
+mdtest turns selected Markdown examples into executable checks. Developers mark a fenced block with `test`; mdtest runs it in a language-specific Docker container, optionally checks its output, and returns a failing exit code when an example breaks. Add it to CI to catch stale instructions during code review, before they reach users.
+
 ## Requirements
 
 - Python 3.10 or newer
