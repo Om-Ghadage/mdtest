@@ -1,8 +1,8 @@
-# Notes
+# Implementation notes
 
-- To keep the first implementation small, blocks currently run in independent containers; shared per-file state is deferred.
-- `isolated` is parsed and recorded; all blocks currently use the same isolated execution behavior.
-- Timeout detection currently bounds the client worker but backend container termination on timeout needs further hardening.
-- Config path include/exclude globs are not implemented.
-- GitHub Action and CI are present as initial templates and require a published repository owner/ref before use.
-- Full verification may be limited by Docker daemon availability and package index access.
+- Blocks share a container per Markdown file, language, image, memory, and network setting. `isolated` gets a unique container group.
+- Container files persist; process state such as shell exports does not persist between blocks because each block runs as a separate interpreter process.
+- Docker images are pulled on demand. Network is enabled by default; `--no-network` disables it.
+- Docker integration tests are marked `docker` and skip if the daemon cannot be reached. Use `pytest -m docker` to run them.
+- The composite GitHub Action installs from its checked-out repository. Consumers must reference a real owner/repository and version tag.
+- Containers use Docker's default isolation with resource limits; this is not a substitute for a hardened sandbox against container escape vulnerabilities.

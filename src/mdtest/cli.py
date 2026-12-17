@@ -1,3 +1,4 @@
+import fnmatch
 import os
 from pathlib import Path
 
@@ -44,6 +45,23 @@ def run(
     try:
         settings = load_config(config)
         blocks, warns = discover_blocks(paths or (Path("."),))
+        includes = settings.get("include", [])
+        excludes = settings.get("exclude", [])
+        if isinstance(includes, list) and isinstance(excludes, list) and (includes or excludes):
+            blocks = [
+                block
+                for block in blocks
+                if (
+                    not includes
+                    or any(
+                        fnmatch.fnmatch(block.file.replace("\\", "/"), pattern)
+                        for pattern in includes
+                    )
+                )
+                and not any(
+                    fnmatch.fnmatch(block.file.replace("\\", "/"), pattern) for pattern in excludes
+                )
+            ]
     except (MdtestError, FileNotFoundError) as exc:
         click.echo(str(exc), err=True)
         raise click.exceptions.Exit(2) from exc
@@ -71,6 +89,8 @@ def run(
     except Exception as exc:
         click.echo(f"Docker is unavailable. Start Docker and try again. ({exc})", err=True)
         raise click.exceptions.Exit(3) from exc
+    finally:
+        backend.close()
     report(
         results, fmt, str(output) if output else None, not no_color and "NO_COLOR" not in os.environ
     )
@@ -102,7 +122,7 @@ def init(force: bool) -> None:
         click.echo("mdtest.toml already exists (use --force)", err=True)
         raise click.exceptions.Exit(2)
     path.write_text(
-        '# mdtest configuration\n[run]\ntimeout = 60\nmemory = "512m"\nnetwork = true\nfail_fast = false\ncompare_stderr = false\nignore_patterns = []\n\n[images]\npython = "python:3.12-slim"\n',
+        '# mdtest configuration\n[run]\ntimeout = 60\nmemory = "512m"\nnetwork = true\nfail_fast = false\ncompare_stderr = false\nignore_patterns = []\n\n[images]\nbash = "bash:5"\npython = "python:3.12-slim"\nnode = "node:20-slim"\n\n[paths]\ninclude = []\nexclude = []\n',
         encoding="utf-8",
     )
     click.echo("wrote mdtest.toml")

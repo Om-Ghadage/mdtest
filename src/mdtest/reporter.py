@@ -80,6 +80,10 @@ def report(
         content = "\n".join(lines)
     if output:
         Path(output).write_text(content + ("\n" if fmt == "text" else ""), encoding="utf-8")
+    elif fmt in {"json", "junit"}:
+        import click
+
+        click.echo(content)
     else:
         Console(force_terminal=color, no_color=not color).print(Text(content, no_wrap=False))
     return content

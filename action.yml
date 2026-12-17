@@ -19,4 +19,12 @@ runs:
     - shell: bash
       run: pip install "${GITHUB_ACTION_PATH}[dev]"
     - shell: bash
-      run: mdtest run "${{ inputs.path }}" ${{ inputs.args }} ${{ inputs.config && format('--config {0}', inputs.config) }}
+      env:
+        MDTEST_PATH: ${{ inputs.path }}
+        MDTEST_CONFIG: ${{ inputs.config }}
+        MDTEST_ARGS: ${{ inputs.args }}
+      run: |
+        args=(run "$MDTEST_PATH")
+        if [[ -n "$MDTEST_CONFIG" ]]; then args+=(--config "$MDTEST_CONFIG"); fi
+        if [[ -n "$MDTEST_ARGS" ]]; then read -r -a extra <<< "$MDTEST_ARGS"; args+=("${extra[@]}"); fi
+        mdtest "${args[@]}"

@@ -25,15 +25,15 @@ Run `mdtest run README.md`. Run `mdtest list docs/` to inspect discovered blocks
 
 ## Tags
 
-`test` runs the block. `skip` reports it as skipped. `isolated` marks a fresh-container block (currently execution is delegated per block by the MVP runner).
+`test` runs the block. `skip` reports it as skipped. `isolated` requests a fresh container for that block. Blocks normally share a container with other blocks from the same Markdown file and language.
 
 ## Config
 
-`mdtest.toml` supports `[run]` keys `timeout`, `memory`, `network`, `fail_fast`, `compare_stderr`, and `ignore_patterns`, and `[images]` overrides for bash, python and node.
+`mdtest.toml` supports `[run]` keys `timeout`, `memory`, `network`, `fail_fast`, `compare_stderr`, and `ignore_patterns`; `[images]` overrides for bash, python and node; and `[paths]` include/exclude globs.
 
 ## CI and hooks
 
-Use `uses: yourname/mdtest@v1` with `path: docs/` in GitHub Actions, or add the mdtest hook from `.pre-commit-hooks.yaml`.
+Use `uses: YOUR_GITHUB_OWNER/mdtest@v1` with `path: docs/` in GitHub Actions after publishing this repository and creating a version tag. For local development, install the pre-commit hook declared in `.pre-commit-hooks.yaml`.
 
 ## Exit codes
 
@@ -45,4 +45,4 @@ Examples execute inside Docker, without host mounts, privileged mode, or Docker 
 
 ## Limitations
 
-The initial runner executes blocks independently; persistent shared state, robust container interruption, and path include/exclude configuration are not implemented yet.
+Docker must be installed and running. Snippets share filesystem state in a file/language group, but shell process state (such as exported environment variables) does not persist between blocks. Docker image startup and package installation require network access unless disabled. Container execution is a safety boundary, not a guarantee against all container escape vulnerabilities; run only trusted documentation.
