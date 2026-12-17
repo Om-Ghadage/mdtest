@@ -1,3 +1,4 @@
+import importlib
 import io
 import tarfile
 import threading
@@ -30,7 +31,7 @@ class DockerBackend:
         self._sessions.clear()
 
     def ping(self) -> None:
-        import docker  # type: ignore[import-untyped]
+        docker: Any = importlib.import_module("docker")
 
         client = docker.from_env()
         try:
@@ -41,7 +42,7 @@ class DockerBackend:
     def run(
         self, image: str, filename: str, code: str, timeout: int, memory: str, network: bool
     ) -> tuple[int, str, str]:
-        import docker
+        docker: Any = importlib.import_module("docker")
 
         client = docker.from_env()
         container = None
@@ -86,7 +87,8 @@ class DockerBackend:
                 "python": ["python", f"/work/{filename}"],
                 "node": ["node", f"/work/{filename}"],
             }[lang]
-            exec_id = client.api.exec_create(container.id, command, workdir="/work")
+            exec_response = client.api.exec_create(container.id, command, workdir="/work")
+            exec_id = str(exec_response["Id"])
             output_box: list[Any] = []
             error_box: list[BaseException] = []
 
